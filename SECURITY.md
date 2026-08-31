@@ -1,25 +1,40 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported version
 
-Security fixes are expected to land in:
+Security fixes target the latest release and main. The retired runtime line at v4.0.8 is preserved
+for reference and is not actively supported.
 
-- the latest released version
-- the `main` branch
+## Private reporting
 
-Older versions may not receive fixes.
+Use
+[GitHub private vulnerability reporting](https://github.com/JAIPilot/jaipilot/security/advisories/new).
+Include the affected version, impact, preconditions, minimal reproduction, and suggested mitigation.
+Remove secrets, proprietary source, and private repository details.
 
-## Reporting a Vulnerability
+## Boundary
 
-Do not open a public GitHub issue for undisclosed vulnerabilities.
+JAIPilot contains Java workflow instructions, SVG assets, and one hosted MCP URL. It installs no
+hook, watcher, daemon, dashboard, package-manager dependency, or automatic repository task. The host
+contacts the MCP service only when it connects or invokes a remote tool.
 
-Use GitHub's private vulnerability reporting for this repository if it is enabled. If private reporting is not available, contact the maintainer directly before sharing details publicly.
+The skills instruct the host agent to run commands from the target Java repository. Maven and Gradle
+wrappers, build scripts, plugins, annotation processors, tests, and dependencies are executable
+code. Review untrusted repositories and use operating-system isolation where appropriate. A skill is
+not a sandbox and cannot guarantee that an agent follows every instruction.
 
-Please include:
+JAIPilot Remote accepts one explicit, short-lived ZIP produced by `git archive` from a declared
+exact commit. Staged, unstaged, untracked, ignored, and `.git` content is excluded. The
+service binds uploads and builds to the signed-in user; enforces byte, digest, commit-identity,
+concurrency, quota, and timeout bounds; and runs each attempt in a fresh AWS CodeBuild container
+with no persistent workspace or cache. The container has outbound network access and executes the
+repository command selected by the host agent. It receives no GitHub write or AWS control-plane
+credential. Private source is deleted on terminal reads or cancellation, with a one-day S3
+lifecycle backstop. Remote edits are disposable and are not synchronized locally or pushed.
 
-- a clear description of the issue
-- impact and affected environments
-- reproduction steps or a proof of concept
-- any suggested mitigation, if known
+`git archive` does not detect a secret already committed to the repository. Never upload a commit
+containing credentials, personal data, or source that is unsuitable for this public beta.
 
-You should receive an acknowledgement after the report is reviewed.
+The plugin contains only the production MCP URL—no bearer, cloud credential, GitHub token, private
+key, runtime, or customer source. OAuth tokens are issued and stored through the host's standard MCP
+authentication flow. Never copy a token into a prompt, repository, command argument, issue, or log.

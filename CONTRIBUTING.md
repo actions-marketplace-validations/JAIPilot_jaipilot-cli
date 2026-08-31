@@ -1,61 +1,47 @@
 # Contributing
 
-Thanks for contributing to JAIPilot.
+JAIPilot is a small Java skills and remote-execution plugin. Contributions should make one of its
+eight workflows or the eight-tool hosted MCP boundary clearer, safer, or more useful.
 
-## Development Setup
+## Setup
 
-- Java 17+
-- Git
-- A POSIX shell environment for the helper scripts
+You need Git, Python 3, and Deno 2.x. Codex and Claude Code are required for distribution changes.
 
-Clone the repo and run:
-
-```sh
-./mvnw -B verify
+```bash
+deno task check
 ```
 
-This runs the unit tests, integration tests, packaging, and the install smoke test used in CI.
+## Rules
 
-## Common Commands
+- Keep plugins/jaipilot limited to manifests, eight skills, UI metadata, SVG assets, one hosted MCP
+  URL, and its short README.
+- Keep remote execution to explicit bounded source uploads, eight lifecycle tools, and
+  agent-selected commands. Do not add another reasoning agent, hooks, a daemon, dashboard,
+  installer, package-manager dependency, or automatic repository work.
+- Never commit or print credentials, customer source, remote logs, or generated artifacts.
+- Keep skill instructions concise and imperative.
+- Prefer repository wrappers and configured tools.
+- Never tell an agent to discard unrelated work, weaken a gate, or add tooling without approval.
+- Report unavailable evidence honestly.
+- Forward-test workflow changes on disposable Java repositories.
 
-Build and test:
+Before submitting a change:
 
-```sh
-./mvnw -B verify
+```bash
+git diff --check
+deno task check
+python3 /path/to/skill-creator/scripts/quick_validate.py plugins/jaipilot/skills/<skill>
+python3 /path/to/plugin-creator/scripts/validate_plugin.py plugins/jaipilot
+claude plugin validate plugins/jaipilot
 ```
 
-Smoke-test the install script:
+Include the affected skill or tool, test prompt, repository shape, host version, commands, cleanup
+outcome, and observed result. Do not include proprietary source, credentials, or private paths.
 
-```sh
-./scripts/smoke-test-install.sh
-```
+## Releases
 
-## Pull Request Guidelines
+VERSION, all plugin manifests, and the Claude marketplace entry must match. A v* tag is validated
+before GitHub publishes the release. The official OpenAI plugin directory, Codex plugin marketplace,
+and Claude Code plugin marketplace are the only distribution channels.
 
-- keep changes focused and scoped to a clear problem
-- include tests for behavioral changes when practical
-- update documentation when CLI behavior or installation steps change
-- prefer small, reviewable pull requests over broad refactors
-- do not commit generated `target/` output
-
-Before opening a pull request, run:
-
-```sh
-./mvnw -B verify
-```
-
-## Reporting Bugs
-
-When filing a bug, include:
-
-- JAIPilot version
-- Java version
-- Maven version
-- operating system
-- the command you ran
-- relevant logs or failing output
-- a minimal sample project, if available
-
-## Security
-
-For security issues, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+For vulnerabilities, follow [SECURITY.md](SECURITY.md).

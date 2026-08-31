@@ -3,8 +3,14 @@ target/
 .idea/
 *.iml
 .classpath
+.classpath.txt
 .project
 .settings/
 github-app/node_modules/
+node_modules/
 github-app/.env
 .codex/
+
+# Local agent instructions.
+AGENTS.override.md
+/AGENTS.md

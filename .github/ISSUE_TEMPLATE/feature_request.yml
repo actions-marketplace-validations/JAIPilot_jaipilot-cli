@@ -1,6 +1,6 @@
-name: Feature request
-description: Suggest an improvement to JAIPilot
-title: "[Feature]: "
+name: Skill improvement
+description: Propose a focused improvement to a JAIPilot Java workflow
+title: "proposal: "
 labels:
   - enhancement
 body:
@@ -8,27 +8,27 @@ body:
     id: problem
     attributes:
       label: Problem
-      description: What workflow or pain point should this solve?
+      description: What Java task does the current skill handle poorly?
     validations:
       required: true
   - type: textarea
-    id: proposal
+    id: example
     attributes:
-      label: Proposed solution
-      description: Describe the change you want to see.
+      label: Concrete example
+      description: Provide a request and disposable repository shape that demonstrate the gap.
     validations:
       required: true
   - type: textarea
-    id: alternatives
+    id: outcome
     attributes:
-      label: Alternatives considered
-      description: Describe any alternatives or current workarounds.
+      label: Desired outcome
+      description: Describe the smallest useful behavior change.
     validations:
-      required: false
+      required: true
   - type: textarea
-    id: context
+    id: evidence
     attributes:
-      label: Additional context
-      description: Include sample commands, sample projects, or screenshots if helpful.
+      label: Acceptance evidence
+      description: How should the revised skill be forward-tested?
     validations:
-      required: false
+      required: true

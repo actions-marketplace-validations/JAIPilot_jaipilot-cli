@@ -1,12 +1,23 @@
-## Summary
+## Outcome
 
-Describe the change and why it is needed.
+What does this improve for a JAIPilot user?
 
-## Testing
+## Scope
 
-- [ ] `./mvnw -B verify`
-- [ ] documentation updated, if needed
+Which skill or plugin metadata changed? Why is every changed file necessary?
 
-## Notes
+## Evidence
 
-Add any reviewer context, tradeoffs, or follow-up work.
+- [ ] git diff --check
+- [ ] `deno task check`
+- [ ] Changed skills passed the OpenAI skill validator
+- [ ] The plugin passed the OpenAI plugin validator
+- [ ] Claude validation passed when available
+- [ ] Workflow changes were forward-tested in a disposable Java repository
+
+List the exact prompt, repository shape, host version, commands, and observed result.
+
+## Boundaries
+
+State any unavailable tool or unmeasured property. Confirm that the change adds no unrequested
+runtime, automatic work, background process, remote service, or unrelated repository modification.

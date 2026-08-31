@@ -1,0 +1,14 @@
+{
+  "name": "jaipilot",
+  "version": "7.1.0",
+  "description": "Ship better Java with your coding agent.",
+  "author": {
+    "name": "JAIPilot",
+    "url": "https://github.com/JAIPilot"
+  },
+  "homepage": "https://github.com/JAIPilot/jaipilot#readme",
+  "repository": "https://github.com/JAIPilot/jaipilot",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
